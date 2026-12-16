@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Cuadrícula Pixel Art desde PNG</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="contenedor">
+    <h2>Conversor de PNG a HTML y CSS</h2>
+    
+    <div class="controles-entrada">
+      <div class="campo">
+        <label for="inputClase">Nombre de la clase principal:</label>
+        <input type="text" id="inputClase" value="pixel-art" placeholder="Ej. lienzo, sprite, dibujo">
+      </div>
+
+      <div class="campo">
+        <label for="inputPng">Selecciona tu imagen (.png):</label>
+        <input type="file" id="inputPng" accept=".png, image/png">
+      </div>
+    </div>
+
+    <p id="mensajeError" class="error oculto"></p>
+
+    <section id="panelResultados" class="oculto">
+      <div class="datos-grid">
+        <div class="dato-item">
+          <span class="etiqueta">Archivo:</span>
+          <span id="datoNombre" class="valor">-</span>
+        </div>
+        <div class="dato-item">
+          <span class="etiqueta">Resolución (C × R):</span>
+          <span id="datoDimensiones" class="valor">-</span>
+        </div>
+        <div class="dato-item full-width">
+          <span class="etiqueta">Abreviatura Emmet generada:</span>
+          <code id="datoEmmet" class="codigo-emmet">-</code>
+        </div>
+      </div>
+
+      <div class="vista-previa">
+        <h3>Vista previa</h3>
+        <img id="imagenPreview" alt="Vista previa del PNG">
+      </div>
+
+      <div class="seccion-descargas">
+        <h3>Descargar archivos generados</h3>
+        <div class="botones-descarga">
+          <button id="btnDescargarHtml" type="button" class="btn-html">Descargar index.html</button>
+          <button id="btnDescargarCss" type="button" class="btn-css">Descargar estilos.css</button>
+        </div>
+      </div>
+
+      <div class="seccion-pixeles">
+        <h3>Muestra de píxeles (primeros 100)</h3>
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Selector CSS</th>
+                <th>Muestra</th>
+                <th>Color (RGBA)</th>
+              </tr>
+            </thead>
+            <tbody id="tablaPixeles"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
